@@ -30,6 +30,8 @@ Click the Verdant Browse icon in the toolbar. Toggle **Lighter browsing** on, pi
 
 On YouTube, use **Apply YouTube quality now** in the popup if quality did not set automatically.
 
+Open **Options** (extension menu → Options) for full controls, allowlists, and **Leave a review**.
+
 ## Reload after changes
 
 After editing code, reload the extension at `chrome://extensions`.
