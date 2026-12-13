@@ -4,6 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Verdant Browse — Options</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="options.css">
 </head>
 <body>
@@ -11,7 +14,19 @@
     <header>
       <h1>Verdant Browse</h1>
       <p>Trim wasted downloads and keep browsing light.</p>
+      <p class="header-links">
+        <a id="privacyLink" href="#" rel="noopener">Privacy policy</a>
+      </p>
     </header>
+
+    <section class="card review-banner" id="reviewBanner" hidden>
+      <h2>Enjoying Verdant Browse?</h2>
+      <p class="hint">A short Chrome Web Store review helps others find a lighter way to browse.</p>
+      <div class="review-banner-actions">
+        <button type="button" id="reviewBannerLeave" class="btn-secondary">Leave a review</button>
+        <button type="button" id="reviewBannerSnooze" class="btn-ghost">Not now</button>
+      </div>
+    </section>
 
     <section class="card stats-card">
       <h2>Data trimmed today</h2>
@@ -33,12 +48,15 @@
       <div class="toggle-row master">
         <label for="masterEnabled">
           <span class="label-text">Lighter browsing</span>
-          <span class="label-hint">Turns all features on or off</span>
+          <span class="label-hint">Turns all features on or off. Reload open tabs after turning on.</span>
         </label>
         <input type="checkbox" id="masterEnabled">
       </div>
       <div class="toggle-row">
-        <label for="syncSettings">Sync settings across devices</label>
+        <label for="syncSettings">
+          <span class="label-text">Sync settings across devices</span>
+          <span class="label-hint sync-hint" id="syncHint">Settings stay in your Chrome profile via sync — not on Verdant servers.</span>
+        </label>
         <input type="checkbox" id="syncSettings">
       </div>
     </section>
@@ -46,8 +64,12 @@
     <section class="card features" id="featureSection">
       <h2>Features</h2>
       <div class="toggle-row">
-        <label for="blockAds">Block ads &amp; trackers</label>
+        <label for="blockAds">Block ads &amp; trackers (essential list)</label>
         <input type="checkbox" id="blockAds">
+      </div>
+      <div class="toggle-row">
+        <label for="blockAdsExtended">Extended ad &amp; tracker list</label>
+        <input type="checkbox" id="blockAdsExtended">
       </div>
       <div class="toggle-row">
         <label for="blockAutoplay">Block autoplay media</label>
@@ -69,6 +91,10 @@
         </select>
       </div>
       <div class="toggle-row">
+        <label for="debugYoutubeQuality">YouTube quality debug logging</label>
+        <input type="checkbox" id="debugYoutubeQuality">
+      </div>
+      <div class="toggle-row">
         <label for="genericVideoCap">Cap generic video size</label>
         <input type="checkbox" id="genericVideoCap">
       </div>
@@ -82,17 +108,21 @@
       <h2>Skip these sites</h2>
       <p class="hint">One domain per line. Lighter browsing is off on these sites.</p>
       <textarea id="siteAllowlist" rows="5" placeholder="example.com&#10;bank.com"></textarea>
+      <p class="field-error" id="allowlistError" hidden></p>
+      <p class="field-meta" id="allowlistMeta"></p>
     </section>
 
     <section class="card">
       <h2>Custom block list</h2>
-      <p class="hint">Extra domains to block (in addition to the built-in ad list).</p>
+      <p class="hint">Extra domains to block (in addition to the built-in ad lists).</p>
       <textarea id="siteBlocklist" rows="5" placeholder="ads.example.com"></textarea>
+      <p class="field-error" id="blocklistError" hidden></p>
+      <p class="field-meta" id="blocklistMeta"></p>
     </section>
 
     <section class="card support-card">
-      <h2>Enjoying Verdant Browse?</h2>
-      <p class="hint">A short review on the Chrome Web Store helps others find a lighter way to browse.</p>
+      <h2>Support</h2>
+      <p class="hint">Feedback on the Chrome Web Store helps others discover Verdant Browse.</p>
       <button type="button" id="leaveReview" class="btn-secondary btn-review">Leave a review</button>
     </section>
 
@@ -100,8 +130,8 @@
       <h2>Notes</h2>
       <ul>
         <li>Less data means less network use — helpful on metered plans and limited hotspots.</li>
-        <li>Ad blocking uses a curated list of known ad and tracker domains.</li>
-        <li>YouTube quality caps depend on the site player and may need occasional updates.</li>
+        <li>Ad blocking uses curated essential and optional extended domain lists.</li>
+        <li>YouTube quality caps depend on the site player — use “Apply YouTube quality now” in the popup if auto-cap fails.</li>
         <li>DRM streams (Netflix, etc.) cannot be limited by browser extensions.</li>
       </ul>
     </section>

@@ -1,23 +1,38 @@
-importScripts('../lib/sites.js', '../lib/storage.js', './stats.js');
+importScripts(
+  '../lib/sites.js',
+  '../lib/storage.js',
+  './stats.js',
+  './content-scripts.js'
+);
 
 const ADS_RULESET_ID = 'ads';
+const ADS_EXTENDED_RULESET_ID = 'ads_extended';
 const ALLOW_RULE_BASE_ID = 10000;
 const BLOCK_RULE_BASE_ID = 20000;
+const DYNAMIC_DOMAIN_WARN_THRESHOLD = 100;
+const DYNAMIC_RULE_LIMIT = 5000;
+
+let notifyTabsTimer = null;
+let pendingNotifySettings = null;
 
 async function applyRulesets(settings) {
   const shouldBlock = settings.masterEnabled && settings.blockAds;
+  const enableIds = [];
+  const disableIds = [ADS_RULESET_ID, ADS_EXTENDED_RULESET_ID];
 
   if (shouldBlock) {
-    await chrome.declarativeNetRequest.updateEnabledRulesets({
-      enableRulesetIds: [ADS_RULESET_ID],
-      disableRulesetIds: []
-    });
-  } else {
-    await chrome.declarativeNetRequest.updateEnabledRulesets({
-      enableRulesetIds: [],
-      disableRulesetIds: [ADS_RULESET_ID]
-    });
+    enableIds.push(ADS_RULESET_ID);
+    if (settings.blockAdsExtended) {
+      enableIds.push(ADS_EXTENDED_RULESET_ID);
+    }
   }
+
+  await chrome.declarativeNetRequest.updateEnabledRulesets({
+    enableRulesetIds: enableIds,
+    disableRulesetIds: shouldBlock
+      ? disableIds.filter((id) => !enableIds.includes(id))
+      : disableIds
+  });
 }
 
 async function syncDynamicRules(settings) {
@@ -48,26 +63,26 @@ async function syncDynamicRules(settings) {
 
   const allowRules = blockingActive
     ? allowDomains.map((domain, index) => ({
-    id: ALLOW_RULE_BASE_ID + index,
-    priority: 100,
-    action: { type: 'allow' },
-    condition: {
-      initiatorDomains: [domain],
-      resourceTypes
-    }
-    }))
+        id: ALLOW_RULE_BASE_ID + index,
+        priority: 100,
+        action: { type: 'allow' },
+        condition: {
+          initiatorDomains: [domain],
+          resourceTypes
+        }
+      }))
     : [];
 
   const blockRules = blockingActive
     ? blockDomains.map((domain, index) => ({
-    id: BLOCK_RULE_BASE_ID + index,
-    priority: 2,
-    action: { type: 'block' },
-    condition: {
-      requestDomains: [domain],
-      resourceTypes
-    }
-    }))
+        id: BLOCK_RULE_BASE_ID + index,
+        priority: 2,
+        action: { type: 'block' },
+        condition: {
+          requestDomains: [domain],
+          resourceTypes
+        }
+      }))
     : [];
 
   await chrome.declarativeNetRequest.updateDynamicRules({
@@ -88,28 +103,61 @@ async function updateBadge(settings) {
   });
 }
 
-async function notifyActiveTabs(settings) {
-  const tabs = await chrome.tabs.query({});
-  for (const tab of tabs) {
-    if (!tab.id || !tab.url || tab.url.startsWith('chrome://')) continue;
-    try {
-      await chrome.tabs.sendMessage(tab.id, { type: 'settingsUpdated', settings });
-    } catch {
-      // Tab may not have a content script yet.
-    }
+function tabShouldReceiveSettings(tab, settings) {
+  if (!tab.id || !tab.url) return false;
+  if (tab.url.startsWith('chrome://') || tab.url.startsWith('chrome-extension://')) return false;
+  if (tab.url.startsWith('edge://') || tab.url.startsWith('about:')) return false;
+
+  try {
+    const hostname = new URL(tab.url).hostname;
+    return !SiteUtils.hostnameMatchesList(hostname, settings.siteAllowlist || []);
+  } catch {
+    return false;
   }
+}
+
+async function notifyActiveTabsNow(settings) {
+  const tabs = await chrome.tabs.query({});
+  const jobs = [];
+  for (const tab of tabs) {
+    if (!tabShouldReceiveSettings(tab, settings)) continue;
+    jobs.push(
+      chrome.tabs.sendMessage(tab.id, { type: 'settingsUpdated', settings }).catch(() => {})
+    );
+  }
+  await Promise.all(jobs);
+}
+
+function scheduleNotifyActiveTabs(settings) {
+  pendingNotifySettings = settings;
+  clearTimeout(notifyTabsTimer);
+  notifyTabsTimer = setTimeout(async () => {
+    const snapshot = pendingNotifySettings;
+    pendingNotifySettings = null;
+    if (snapshot) await notifyActiveTabsNow(snapshot);
+  }, 250);
 }
 
 async function syncFromSettings(settings) {
   await applyRulesets(settings);
   await syncDynamicRules(settings);
+  await VerdantContentScripts.sync(settings.masterEnabled);
   await updateBadge(settings);
-  await notifyActiveTabs(settings);
+  scheduleNotifyActiveTabs(settings);
 }
 
-chrome.runtime.onInstalled.addListener(async () => {
+chrome.runtime.onInstalled.addListener(async (details) => {
+  const meta = await chrome.storage.local.get(['installedAt', 'reviewPromptSnoozeUntil']);
+  if (!meta.installedAt) {
+    await chrome.storage.local.set({ installedAt: Date.now() });
+  }
+
   const settings = await DataSaverStorage.getSettings();
   await syncFromSettings(settings);
+
+  if (details.reason === 'update') {
+    await chrome.storage.session.remove('youtubeCapLastFailure');
+  }
 });
 
 chrome.runtime.onStartup.addListener(async () => {
@@ -143,6 +191,34 @@ chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
 
   if (message.type === 'getStats') {
     DataSaverStats.getStats().then(sendResponse);
+    return true;
+  }
+
+  if (message.type === 'getMeta') {
+    chrome.storage.local
+      .get(['installedAt', 'reviewPromptSnoozeUntil', 'debugYoutubeQuality'])
+      .then((meta) => {
+        sendResponse({
+          ...meta,
+          dynamicDomainWarnThreshold: DYNAMIC_DOMAIN_WARN_THRESHOLD,
+          dynamicRuleLimit: DYNAMIC_RULE_LIMIT
+        });
+      });
+    return true;
+  }
+
+  if (message.type === 'snoozeReviewPrompt') {
+    const days = message.days || 30;
+    chrome.storage.local
+      .set({ reviewPromptSnoozeUntil: Date.now() + days * 86400000 })
+      .then(() => sendResponse({ ok: true }));
+    return true;
+  }
+
+  if (message.type === 'youtubeQualityFailed') {
+    chrome.storage.session.set({ youtubeCapLastFailure: Date.now() }).then(() => {
+      sendResponse({ ok: true });
+    });
     return true;
   }
 

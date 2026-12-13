@@ -180,10 +180,13 @@ async function init() {
     fillForm(updated);
   });
 
-  $('openOptions').addEventListener('click', (event) => {
+  const openOptions = (event) => {
     event.preventDefault();
     chrome.runtime.openOptionsPage();
-  });
+  };
+
+  $('openOptions').addEventListener('click', openOptions);
+  $('openOptionsFull').addEventListener('click', openOptions);
 
   $('leaveReview').addEventListener('click', (event) => {
     event.preventDefault();
@@ -192,12 +195,28 @@ async function init() {
 
   $('applyYouTubeQuality').addEventListener('click', async () => {
     if (!currentTabId) return;
+    $('youtubeCapHint').hidden = true;
     try {
-      await chrome.tabs.sendMessage(currentTabId, { type: 'applyYouTubeQuality' });
+      const result = await chrome.tabs.sendMessage(currentTabId, { type: 'applyYouTubeQuality' });
+      if (result && !result.ok) {
+        $('youtubeCapHint').hidden = false;
+      }
     } catch {
-      // Bridge may not be ready yet on a fresh tab.
+      $('youtubeCapHint').hidden = false;
     }
   });
 }
 
-init();
+async function showYoutubeCapFailureIfNeeded() {
+  if (!isYouTubeDomain(currentTabDomain)) return;
+  try {
+    const session = await chrome.storage.session.get('youtubeCapLastFailure');
+    if (session.youtubeCapLastFailure) {
+      $('youtubeCapHint').hidden = false;
+    }
+  } catch {
+    // session unavailable in old builds
+  }
+}
+
+init().then(() => showYoutubeCapFailureIfNeeded());

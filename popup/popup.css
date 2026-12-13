@@ -63,6 +63,25 @@ header h1 {
   border: 1px solid #ccc;
 }
 
+.options-link-row {
+  margin: -4px 0 12px;
+  text-align: right;
+}
+
+.options-link-row a {
+  font-size: 11px;
+  color: #2e7d32;
+  text-decoration: none;
+}
+
+.options-link-row a:hover {
+  text-decoration: underline;
+}
+
+.youtube-cap-hint {
+  color: #b3261e;
+}
+
 .toggle-row label {
   flex: 1;
   font-size: 13px;
