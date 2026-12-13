@@ -14,6 +14,7 @@ const DYNAMIC_RULE_LIMIT = 5000;
 
 let notifyTabsTimer = null;
 let pendingNotifySettings = null;
+let settingsSyncChain = Promise.resolve();
 
 async function applyRulesets(settings) {
   const shouldBlock = settings.masterEnabled && settings.blockAds;
@@ -138,12 +139,15 @@ function scheduleNotifyActiveTabs(settings) {
   }, 250);
 }
 
-async function syncFromSettings(settings) {
-  await applyRulesets(settings);
-  await syncDynamicRules(settings);
-  await VerdantContentScripts.sync(settings.masterEnabled);
-  await updateBadge(settings);
-  scheduleNotifyActiveTabs(settings);
+function syncFromSettings(settings) {
+  settingsSyncChain = settingsSyncChain.then(async () => {
+    await applyRulesets(settings);
+    await syncDynamicRules(settings);
+    await VerdantContentScripts.sync(settings.masterEnabled);
+    await updateBadge(settings);
+    scheduleNotifyActiveTabs(settings);
+  });
+  return settingsSyncChain;
 }
 
 chrome.runtime.onInstalled.addListener(async (details) => {

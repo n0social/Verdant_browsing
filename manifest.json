@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Verdant Browse",
-  "version": "0.3.3",
+  "version": "0.3.4",
   "description": "A lighter way to browse — cut wasted data with ad blocking, smarter media defaults, and YouTube quality caps.",
   "icons": {
     "16": "assets/icons/icon16.png",

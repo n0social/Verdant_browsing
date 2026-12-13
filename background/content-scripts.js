@@ -18,6 +18,8 @@ const VerdantContentScripts = (() => {
     generic: 'verdant-generic'
   };
 
+  let syncChain = Promise.resolve();
+
   function definitions() {
     return [
       {
@@ -61,10 +63,37 @@ const VerdantContentScripts = (() => {
     ];
   }
 
-  async function sync(masterEnabled) {
-    const allIds = Object.values(SCRIPT_IDS);
+  function isDuplicateScriptError(err) {
+    const text = String(err?.message || err);
+    return /duplicate script id/i.test(text);
+  }
+
+  async function getExistingIds() {
     const existing = await chrome.scripting.getRegisteredContentScripts();
-    const existingIds = new Set(existing.map((entry) => entry.id));
+    return new Set(existing.map((entry) => entry.id));
+  }
+
+  async function registerMissing(defs) {
+    let existingIds = await getExistingIds();
+    const missing = defs.filter((def) => !existingIds.has(def.id));
+    if (!missing.length) return;
+
+    try {
+      await chrome.scripting.registerContentScripts(missing);
+    } catch (err) {
+      if (!isDuplicateScriptError(err)) throw err;
+      // Another sync raced us, or Chrome already holds these IDs after reload.
+      existingIds = await getExistingIds();
+      const stillMissing = missing.filter((def) => !existingIds.has(def.id));
+      if (stillMissing.length) {
+        await chrome.scripting.registerContentScripts(stillMissing);
+      }
+    }
+  }
+
+  async function syncNow(masterEnabled) {
+    const allIds = Object.values(SCRIPT_IDS);
+    let existingIds = await getExistingIds();
 
     if (!masterEnabled) {
       const toRemove = allIds.filter((id) => existingIds.has(id));
@@ -74,10 +103,14 @@ const VerdantContentScripts = (() => {
       return;
     }
 
-    const missing = definitions().filter((def) => !existingIds.has(def.id));
-    if (missing.length) {
-      await chrome.scripting.registerContentScripts(missing);
-    }
+    await registerMissing(definitions());
+  }
+
+  function sync(masterEnabled) {
+    syncChain = syncChain.then(() => syncNow(masterEnabled)).catch((err) => {
+      console.error('[Verdant Browse] content script sync failed:', err);
+    });
+    return syncChain;
   }
 
   return { sync, SCRIPT_IDS };
