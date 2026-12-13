@@ -1,0 +1,103 @@
+[
+  {
+    "id": 1,
+    "priority": 1,
+    "action": { "type": "block" },
+    "condition": {
+      "requestDomains": [
+        "ads.twitter.com",
+        "ads-twitter.com",
+        "static.ads-twitter.com",
+        "ads.snapchat.com",
+        "ads.pinterest.com",
+        "ads.reddit.com",
+        "ads.tiktok.com",
+        "analytics.tiktok.com",
+        "ads.linkedin.com",
+        "px.ads.linkedin.com"
+      ],
+      "excludedInitiatorDomains": ["youtube.com"],
+      "resourceTypes": ["script", "image", "xmlhttprequest", "sub_frame", "other"]
+    }
+  },
+  {
+    "id": 2,
+    "priority": 1,
+    "action": { "type": "block" },
+    "condition": {
+      "requestDomains": [
+        "micro.rubiconproject.com",
+        "tapad.com",
+        "tapad.net",
+        "adsrvr.org",
+        "mathtag.com",
+        "bidr.io",
+        "rlcdn.com",
+        "zemanta.com",
+        "sharethrough.com",
+        "triplelift.com"
+      ],
+      "excludedInitiatorDomains": ["youtube.com"],
+      "resourceTypes": ["script", "image", "xmlhttprequest", "sub_frame", "other"]
+    }
+  },
+  {
+    "id": 3,
+    "priority": 1,
+    "action": { "type": "block" },
+    "condition": {
+      "requestDomains": [
+        "adsymptotic.com",
+        "adtdp.com",
+        "adobedtm.com",
+        "omtrdc.net",
+        "2o7.net",
+        "everestjs.net",
+        "demdex.net",
+        "serving-sys.com",
+        "serving-sys.ru",
+        "flashtalking.com"
+      ],
+      "excludedInitiatorDomains": ["youtube.com"],
+      "resourceTypes": ["script", "image", "xmlhttprequest", "ping", "other"]
+    }
+  },
+  {
+    "id": 4,
+    "priority": 1,
+    "action": { "type": "block" },
+    "condition": {
+      "requestDomains": [
+        "ads.yahoo.com",
+        "ads.yieldmo.com",
+        "yimg.com",
+        "gemini.yahoo.com",
+        "btstatic.com",
+        "taboola.com",
+        "outbrainimg.com",
+        "widgets.outbrain.com"
+      ],
+      "excludedInitiatorDomains": ["youtube.com"],
+      "resourceTypes": ["script", "image", "xmlhttprequest", "sub_frame", "other"]
+    }
+  },
+  {
+    "id": 5,
+    "priority": 1,
+    "action": { "type": "block" },
+    "condition": {
+      "requestDomains": [
+        "cloudflareinsights.com",
+        "static.cloudflareinsights.com",
+        "cdn.branch.io",
+        "app.link",
+        "adjust.com",
+        "adjust.net.in",
+        "appsflyer.com",
+        "kochava.com"
+      ],
+      "excludedInitiatorDomains": ["youtube.com"],
+      "resourceTypes": ["script", "image", "xmlhttprequest", "ping", "other"]
+    }
+  }
+]

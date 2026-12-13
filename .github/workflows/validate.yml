@@ -1,0 +1,16 @@
+name: Validate extension
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate manifest and rules
+        run: chmod +x scripts/validate-extension.sh scripts/package.sh && ./scripts/validate-extension.sh
+      - name: Build zip
+        run: ./scripts/package.sh

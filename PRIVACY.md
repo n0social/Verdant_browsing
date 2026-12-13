@@ -1,6 +1,6 @@
 # Verdant Browse — Privacy Policy
 
-Last updated: 06/27/2026
+Last updated: 12/13/2025
 
 Verdant Browse ("the extension") is operated by harborworksdigital. This policy explains what information the extension handles.
 

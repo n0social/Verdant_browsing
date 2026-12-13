@@ -1,6 +1,6 @@
-# Test Report — Data Saver v0.2.0
+# Test Report — Verdant Browse v0.3.3
 
-**Date:** 2026-06-27  
+**Date:** 2025-12-13  
 **Scope:** Phase 1 + Phase 2 static verification, automated checks, code review  
 **Browser runtime testing:** Not performed (see [Browser testing limitations](#browser-testing-limitations))
 
@@ -19,7 +19,8 @@
 | `manifest.json` parses | Pass |
 | `rules/rules_ads.json` parses | Pass |
 | All manifest-referenced files exist | Pass |
-| DNR static rule IDs unique (7 rules, IDs 1–7) | Pass |
+| DNR static rule IDs unique (essential + extended rulesets) | Pass — see `scripts/validate-extension.sh` |
+| CI validate + package workflow | Pass — `.github/workflows/validate.yml` |
 | Static rule IDs vs dynamic range (10000+) | Pass — no overlap |
 | Global symbol references (storage, sites, content modules) | Pass |
 | ES modules / broken imports in manifest script lists | Pass — all classic scripts |

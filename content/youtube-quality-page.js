@@ -203,6 +203,20 @@
     const ok = await clickQualityInUI(getMaxQualityKey());
     if (ok) {
       appliedVideoId = videoId;
+    } else if (!options.force) {
+      try {
+        const debug = localStorage.getItem('data-saver-yt-debug') === '1';
+        if (debug) {
+          console.info('[Verdant Browse] YouTube quality cap could not apply automatically.');
+        }
+      } catch {
+        // ignore
+      }
+      window.postMessage({ type: 'DATA_SAVER_YT_QUALITY_AUTO_FAILED' }, '*');
+    }
+
+    if (options.force) {
+      window.postMessage({ type: 'DATA_SAVER_YT_APPLY_RESULT', ok }, '*');
     }
   }
 

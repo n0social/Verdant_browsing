@@ -17,8 +17,16 @@ Source baseline: Chrome Web Store package **0.3.1** (`demfdaghacholeemjjjndfmcdl
 | `declarativeNetRequestFeedback` | Stats / blocked-request estimates |
 | `activeTab` | Popup actions on current tab |
 
-## Optional follow-ups (not in 0.3.2)
+## Applied in 0.3.3
 
-- Manifest `host_permissions` documentation for reviewers (content scripts use `<all_urls>` but DNR does not require host permission entry).
-- Rename root `Privacy-policy` → `PRIVACY.md` for consistency with other HarborWorks listings.
-- Periodic refresh of `rules/rules_ads.json` filter lists.
+- **Extended ad list** — Second static ruleset `rules_ads_extended.json` + Options toggle (Light preset enables it).
+- **Privacy** — `PRIVACY.md` + link on Options; Options open in a full tab (`options_ui.open_in_tab`).
+- **Review prompt** — Soft banner after 7 days or ~5 MB estimated savings; “Not now” snoozes 30 days.
+- **Performance** — Content scripts registered only when lighter browsing is on; debounced tab notifications; lazy-image observer batched with `requestAnimationFrame`.
+- **UX** — Domain list validation, dynamic list size warning, sync explanation, popup “Full settings → Options”, YouTube cap failure hint + debug toggle.
+- **Engineering** — `scripts/validate-extension.sh`, GitHub Actions workflow, `tabs` + `scripting` permissions.
+
+## Optional follow-ups
+
+- Manifest `host_permissions` documentation for reviewers.
+- Periodic refresh of static filter lists.

@@ -49,7 +49,7 @@ const DataSaverStats = (() => {
 
   function formatBadgeText(stats, masterEnabled) {
     if (!masterEnabled) return '';
-    if (stats.blockedCount === 0) return 'ON';
+    if (stats.blockedCount === 0) return '';
 
     const mb = stats.estimatedBytesSaved / (1024 * 1024);
     if (mb >= 10) return `${Math.round(mb)}M`;

@@ -6,7 +6,7 @@ Verdant Browse is an alternative to heavy, ad-filled browsing — it trims waste
 
 ## Features
 
-- **Block ads & trackers** — Curated rules for major ad and analytics domains
+- **Block ads & trackers** — Essential list plus optional extended list in Options
 - **Block autoplay media** — Videos and audio wait until you choose to play
 - **Lazy-load images** — Offscreen images load only when needed
 - **YouTube quality cap** — Limits playback to 360p or 480p on youtube.com
@@ -21,8 +21,8 @@ Verdant Browse is an alternative to heavy, ad-filled browsing — it trims waste
 3. Click **Load unpacked**
 4. Select this repository folder (contains `manifest.json`).
 
-**Release ZIP (v0.3.2):** [dist/verdant-browse-v0.3.2.zip](dist/verdant-browse-v0.3.2.zip)  
-Raw download: `https://github.com/n0social/Verdant_browsing/raw/main/dist/verdant-browse-v0.3.2.zip`
+**Release ZIP (v0.3.3):** build with `./scripts/package.sh` → `dist/verdant-browse-v0.3.3.zip`  
+**Privacy:** [PRIVACY.md](PRIVACY.md)
 
 ## Usage
 
