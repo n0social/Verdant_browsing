@@ -1,0 +1,141 @@
+[
+  {
+    "id": 1,
+    "priority": 1,
+    "action": { "type": "block" },
+    "condition": {
+      "requestDomains": [
+        "doubleclick.net",
+        "googlesyndication.com",
+        "googleadservices.com",
+        "google-analytics.com",
+        "googletagmanager.com",
+        "googletagservices.com",
+        "adservice.google.com"
+      ],
+      "excludedInitiatorDomains": ["youtube.com"],
+      "resourceTypes": ["script", "image", "xmlhttprequest", "sub_frame", "media", "other"]
+    }
+  },
+  {
+    "id": 2,
+    "priority": 1,
+    "action": { "type": "block" },
+    "condition": {
+      "requestDomains": [
+        "facebook.net",
+        "connect.facebook.net",
+        "analytics.facebook.com"
+      ],
+      "excludedInitiatorDomains": ["youtube.com"],
+      "resourceTypes": ["script", "image", "xmlhttprequest", "sub_frame", "other"]
+    }
+  },
+  {
+    "id": 3,
+    "priority": 1,
+    "action": { "type": "block" },
+    "condition": {
+      "requestDomains": [
+        "amazon-adsystem.com",
+        "adsystem.amazon.com",
+        "advertising.amazon.com"
+      ],
+      "excludedInitiatorDomains": ["youtube.com"],
+      "resourceTypes": ["script", "image", "xmlhttprequest", "sub_frame", "other"]
+    }
+  },
+  {
+    "id": 4,
+    "priority": 1,
+    "action": { "type": "block" },
+    "condition": {
+      "requestDomains": [
+        "adnxs.com",
+        "adsrvr.org",
+        "rubiconproject.com",
+        "pubmatic.com",
+        "openx.net",
+        "criteo.com",
+        "criteo.net",
+        "taboola.com",
+        "outbrain.com",
+        "mgid.com"
+      ],
+      "excludedInitiatorDomains": ["youtube.com"],
+      "resourceTypes": ["script", "image", "xmlhttprequest", "sub_frame", "other"]
+    }
+  },
+  {
+    "id": 5,
+    "priority": 1,
+    "action": { "type": "block" },
+    "condition": {
+      "requestDomains": [
+        "scorecardresearch.com",
+        "quantserve.com",
+        "moatads.com",
+        "hotjar.com",
+        "clarity.ms",
+        "newrelic.com",
+        "nr-data.net",
+        "segment.io",
+        "segment.com",
+        "mixpanel.com",
+        "amplitude.com"
+      ],
+      "excludedInitiatorDomains": ["youtube.com"],
+      "resourceTypes": ["script", "image", "xmlhttprequest", "ping", "other"]
+    }
+  },
+  {
+    "id": 6,
+    "priority": 1,
+    "action": { "type": "block" },
+    "condition": {
+      "requestDomains": [
+        "adsafeprotected.com",
+        "advertising.com",
+        "adform.net",
+        "adroll.com",
+        "casalemedia.com",
+        "contextweb.com",
+        "demdex.net",
+        "exelator.com",
+        "imrworldwide.com",
+        "krxd.net",
+        "lijit.com",
+        "media.net",
+        "optimizely.com",
+        "spotxchange.com",
+        "teads.tv",
+        "yieldmo.com"
+      ],
+      "excludedInitiatorDomains": ["youtube.com"],
+      "resourceTypes": ["script", "image", "xmlhttprequest", "sub_frame", "media", "other"]
+    }
+  },
+  {
+    "id": 7,
+    "priority": 1,
+    "action": { "type": "block" },
+    "condition": {
+      "requestDomains": [
+        "chartbeat.com",
+        "chartbeat.net",
+        "parsely.com",
+        "comscore.com",
+        "ensighten.com",
+        "omtrdc.net",
+        "2mdn.net",
+        "serving-sys.com",
+        "smartadserver.com",
+        "bidswitch.net",
+        "bluekai.com",
+        "everesttech.net"
+      ],
+      "excludedInitiatorDomains": ["youtube.com"],
+      "resourceTypes": ["script", "image", "xmlhttprequest", "ping", "other"]
+    }
+  }
+]

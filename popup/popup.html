@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verdant Browse</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <h1>Verdant Browse</h1>
+    <p class="subtitle">Browse lighter. Waste less data.</p>
+  </header>
+
+  <section class="stats" id="statsSection">
+    <p class="stats-text" id="statsText">Loading stats…</p>
+  </section>
+
+  <section class="toggle-row preset-row">
+    <label for="dataSaverPreset">Browsing mode</label>
+    <select id="dataSaverPreset">
+      <option value="balanced">Balanced</option>
+      <option value="aggressive">Light</option>
+      <option value="custom">Custom</option>
+    </select>
+  </section>
+
+  <section class="toggle-row master">
+    <label for="masterEnabled">
+      <span class="label-text">Lighter browsing</span>
+      <span class="label-hint">Master switch for all features</span>
+    </label>
+    <input type="checkbox" id="masterEnabled">
+  </section>
+
+  <section class="site-action">
+    <button type="button" id="toggleSiteAllowlist" class="btn-secondary">Skip on this site</button>
+    <p class="site-hint" id="siteHint"></p>
+  </section>
+
+  <section class="features" id="featureSection">
+    <div class="toggle-row">
+      <label for="blockAds">Block ads &amp; trackers</label>
+      <input type="checkbox" id="blockAds">
+    </div>
+    <div class="toggle-row">
+      <label for="blockAutoplay">Block autoplay media</label>
+      <input type="checkbox" id="blockAutoplay">
+    </div>
+    <div class="toggle-row">
+      <label for="lazyImages">Lazy-load images</label>
+      <input type="checkbox" id="lazyImages">
+    </div>
+    <div class="toggle-row">
+      <label for="youtubeQualityCap">
+        Cap YouTube quality
+        <span class="label-hint">Sets quality once per video while paused (360p/480p)</span>
+      </label>
+      <input type="checkbox" id="youtubeQualityCap">
+    </div>
+    <div class="site-action youtube-only" id="youtubeQualityAction" hidden>
+      <button type="button" id="applyYouTubeQuality" class="btn-secondary">Apply YouTube quality now</button>
+    </div>
+    <div class="toggle-row quality-row">
+      <label for="youtubeMaxQuality">Max YouTube quality</label>
+      <select id="youtubeMaxQuality">
+        <option value="small">360p</option>
+        <option value="medium">480p</option>
+      </select>
+    </div>
+    <div class="toggle-row">
+      <label for="genericVideoCap">Cap generic video size</label>
+      <input type="checkbox" id="genericVideoCap">
+    </div>
+  </section>
+
+  <footer>
+    <a href="#" id="openOptions">Options</a>
+    <span class="footer-sep" aria-hidden="true">·</span>
+    <a href="#" id="leaveReview">Leave a review</a>
+  </footer>
+
+  <script src="../lib/constants.js"></script>
+  <script src="../lib/sites.js"></script>
+  <script src="../lib/storage.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

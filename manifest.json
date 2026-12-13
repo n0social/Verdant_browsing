@@ -1,0 +1,77 @@
+{
+  "manifest_version": 3,
+  "name": "Verdant Browse",
+  "version": "0.3.2",
+  "description": "A lighter way to browse — cut wasted data with ad blocking, smarter media defaults, and YouTube quality caps.",
+  "icons": {
+    "16": "assets/icons/icon16.png",
+    "48": "assets/icons/icon48.png",
+    "128": "assets/icons/icon128.png"
+  },
+  "action": {
+    "default_title": "Verdant Browse",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "assets/icons/icon16.png",
+      "48": "assets/icons/icon48.png"
+    }
+  },
+  "background": {
+    "service_worker": "background/service-worker.js"
+  },
+  "options_page": "options/options.html",
+  "permissions": [
+    "storage",
+    "declarativeNetRequest",
+    "declarativeNetRequestFeedback",
+    "activeTab"
+  ],
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "ads",
+        "enabled": false,
+        "path": "rules/rules_ads.json"
+      }
+    ]
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.youtube.com/*"],
+      "js": ["content/youtube-cleanup.js"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["*://*.youtube.com/*"],
+      "js": [
+        "lib/sites.js",
+        "lib/storage.js",
+        "content/youtube-bridge.js",
+        "content/youtube-autoplay.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["*://*.youtube.com/*"],
+      "js": ["content/youtube-quality-page.js"],
+      "world": "MAIN",
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["<all_urls>"],
+      "exclude_matches": [
+        "*://chrome.google.com/webstore/*",
+        "*://*.youtube.com/*"
+      ],
+      "js": [
+        "lib/sites.js",
+        "lib/storage.js",
+        "content/lazy-images.js",
+        "content/block-autoplay.js",
+        "content/generic-video-cap.js",
+        "content/content-main.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

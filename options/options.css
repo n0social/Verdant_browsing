@@ -1,0 +1,171 @@
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  color: #1c2e1c;
+  background: #f4f7f0;
+}
+
+main {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+header h1 {
+  margin: 0 0 8px;
+  color: #1b5e20;
+}
+
+header p {
+  margin: 0 0 24px;
+  color: #5f6368;
+}
+
+.card {
+  background: #fff;
+  border: 1px solid #e0e4e0;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.card h2 {
+  margin: 0 0 12px;
+  font-size: 16px;
+}
+
+.toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid #eef1ee;
+}
+
+.toggle-row:last-child {
+  border-bottom: none;
+}
+
+.toggle-row label {
+  flex: 1;
+  font-size: 14px;
+}
+
+.label-text {
+  display: block;
+  font-weight: 600;
+}
+
+.label-hint {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  color: #5f6368;
+}
+
+.features.disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.note ul {
+  margin: 0;
+  padding-left: 20px;
+  color: #444;
+  font-size: 14px;
+}
+
+.note li + li {
+  margin-top: 8px;
+}
+
+.status {
+  min-height: 20px;
+  font-size: 13px;
+  color: #2e7d32;
+}
+
+select {
+  padding: 6px 10px;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+}
+
+input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: #2e7d32;
+}
+
+.stats-card .stats-summary {
+  margin: 0 0 8px;
+  font-size: 20px;
+  font-weight: 600;
+  color: #1b5e20;
+}
+
+.stats-note {
+  margin: 0 0 12px;
+  font-size: 12px;
+  color: #5f6368;
+}
+
+.hint {
+  margin: 0 0 12px;
+  font-size: 13px;
+  color: #5f6368;
+}
+
+.preset-buttons {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.btn-preset,
+.btn-secondary {
+  padding: 8px 14px;
+  font-size: 13px;
+  border: 1px solid #c8e6c9;
+  border-radius: 6px;
+  background: #fff;
+  color: #2e7d32;
+  cursor: pointer;
+}
+
+.btn-preset.active {
+  background: #2e7d32;
+  color: #fff;
+  border-color: #2e7d32;
+}
+
+.btn-preset:hover,
+.btn-secondary:hover {
+  background: #f1f8f1;
+}
+
+.btn-preset.active:hover {
+  background: #1b5e20;
+}
+
+.support-card .btn-review {
+  margin-top: 4px;
+}
+
+textarea {
+  width: 100%;
+  padding: 10px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  resize: vertical;
+}
+
+input[type="number"] {
+  width: 80px;
+  padding: 6px 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
